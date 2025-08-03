@@ -24,3 +24,137 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
+}
+input::placeholder {
+  /* สำหรับเบราว์เซอร์ส่วนใหญ่ */
+  color: #8b4513;
+}
+
+input::-webkit-input-placeholder {
+  /* สำหรับ Chrome, Safari, Opera */
+  color: #8b4513;
+}
+
+input::-moz-placeholder {
+  /* สำหรับ Firefox 19+ */
+  color: #8b4513;
+  opacity: 1; /* Firefox มักจะลดความทึบแสงของ placeholder ลงเล็กน้อย */
+}
+
+input:-ms-input-placeholder {
+  /* สำหรับ Internet Explorer 10+ */
+  color: #8b4513;
+}
+
+input::-ms-input-placeholder {
+  /* สำหรับ Microsoft Edge */
+  color: #8b4513;
+}
+
+select:valid {
+  color: #fff8dc;
+  background-color: #8b4513;
+}
+
+select option {
+  color: #fff8dc; /* อาจไม่ทำงานในทุกเบราว์เซอร์สำหรับรายการใน dropdown */
+  background-color: #333; /* อาจไม่ทำงานในทุกเบราว์เซอร์ */
+}
+
+/* พยายามกำหนดสีเมื่อ option ถูกเลือก/โฮเวอร์ (อาจไม่ทำงาน) */
+select option:checked,
+select option:hover {
+  background-color: #555; /* อาจไม่ทำงานในทุกเบราว์เซอร์ */
+  color: #fff8dc;
+}
+
+.loading-animation {
+  width: 210px;
+  height: 210px;
+  animation: loadingAnimation 1.5s infinite ease;
+  border-radius: 100%;
+}
+
+.active {
+  width: 200% !important;
+  height: 200vh !important;
+  border-radius: 0%;
+}
+
+.mesh-shadow {
+  position: absolute;
+  bottom: -80px;
+  transform: translateX(0);
+  width: 200px;
+  height: 80px;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 70%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  animation: shadowScale 1.5s infinite ease-in-out;
+  filter: blur(8px);
+}
+
+@keyframes shadowScale {
+  0%,
+  100% {
+    transform: translateX(0) scale(1, 1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(0) scale(0.6, 0.3);
+    opacity: 0.2;
+  }
+}
+
+@keyframes loadingAnimation {
+  0% {
+    transform: translateY(0); /* เริ่มต้นที่ตำแหน่งเดิม */
+    width: 210px;
+    height: 210px;
+  }
+  50% {
+    transform: translateY(-250px); /* เคลื่อนที่ขึ้น 50px */
+    width: 210px;
+    height: 210px;
+  }
+  100% {
+    transform: translateY(0); /* กลับมาที่ตำแหน่งเดิม */
+    width: 260px;
+    height: 160px;
+  }
+}
